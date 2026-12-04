@@ -40,3 +40,10 @@ Returns `true` if `boundary` occurs in `payload`.
 - `payload`: `string | Buffer | Uint8Array`
 - Returns: `boolean`
 - Throws: `TypeError` if `boundary` is not a string or `payload` is not one of the accepted types.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
